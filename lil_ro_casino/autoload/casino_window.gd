@@ -5,12 +5,18 @@ extends GameWindow
 ## Ouvert avec /casino ; l'argent passe par PlayerData.pay() (mise) et
 ## PlayerData.earn() (gain), comme le reste du jeu.
 ##
+## Assets (assets/casino/, fournis par le propriétaire) : logo, tapis, jetons,
+## bouton, fond — chargés en PNG brut depuis le pack (pas d'import Godot requis).
+## Si une image manque, l'UI reste utilisable sans elle.
+##
 ## Règles (identiques au client web) : mise de 1k à 100k, trois zones.
 ##   Moins de 7 : paie 1:1 (2:1) — gagne x2 (x3 si double)
 ##   Sept       : paie 4:1 — gagne x5
 ##   Plus de 7  : paie 1:1 (2:1) — gagne x2 (x3 si double)
 
+const ASSET_DIR := "res://assets/casino/"
 const BETS: Array[int] = [1000, 5000, 10000, 50000, 100000]
+const CHIPS := ["chip_white", "chip_blue", "chip_green", "chip_red", "chip_gold"]
 const ZONES := {
 	"moins": ["Moins de 7", "paie 1:1 · double 2:1"],
 	"sept": ["Sept", "paie 4:1"],
@@ -32,7 +38,7 @@ var _table: VBoxContainer
 
 
 func _init() -> void:
-	super("Casino de Prontera", Vector2(420, 460))
+	super("Casino de Prontera", Vector2(420, 520))
 	_build_hub()
 	_build_table()
 
@@ -42,11 +48,35 @@ func _ready() -> void:
 	_refresh_balance()
 
 
+## Un PNG du pack, chargé sans import Godot (le patcher monte les fichiers bruts).
+func _png(asset: String) -> Texture2D:
+	var buf := FileAccess.get_file_as_bytes(ASSET_DIR + asset + ".png")
+	if buf.is_empty():
+		return null
+	var img := Image.new()
+	if img.load_png_from_buffer(buf) != OK:
+		return null
+	return ImageTexture.create_from_image(img)
+
+
+func _picture(asset: String, height: float, parent: Node) -> void:
+	var tex := _png(asset)
+	if tex == null:
+		return
+	var tr := TextureRect.new()
+	tr.texture = tex
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.custom_minimum_size = Vector2(0, height)
+	parent.add_child(tr)
+
+
 # ------------------------------------------------------------------ hub
 
 func _build_hub() -> void:
 	_hub = VBoxContainer.new()
 	_hub.add_theme_constant_override("separation", 8)
+	_picture("logo", 120.0, _hub)
 	var welcome := GameWindow.label("Bienvenue à la table de jeu de Prontera.")
 	welcome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hub.add_child(welcome)
@@ -73,14 +103,30 @@ func _build_table() -> void:
 	_balance = GameWindow.label("")
 	_table.add_child(_balance)
 
+	var felt := PanelContainer.new()
+	var felt_tex := _png("table_felt")
+	if felt_tex != null:
+		var sb := StyleBoxTexture.new()
+		sb.texture = felt_tex
+		for side in ["left", "top", "right", "bottom"]:
+			sb.set("content_margin_" + side, 14.0)
+		felt.add_theme_stylebox_override("panel", sb)
+	var play := VBoxContainer.new()
+	play.add_theme_constant_override("separation", 8)
+	felt.add_child(play)
+
 	var chips := HBoxContainer.new()
 	chips.add_theme_constant_override("separation", 4)
 	for i in BETS.size():
 		var b := GameWindow.button(_short(BETS[i]), _pick_bet.bind(i))
 		b.toggle_mode = true
+		var chip := _png(CHIPS[i])
+		if chip != null:
+			b.icon = chip
+			b.expand_icon = true
 		chips.add_child(b)
 		_bet_buttons.append(b)
-	_table.add_child(chips)
+	play.add_child(chips)
 
 	var zones := HBoxContainer.new()
 	zones.add_theme_constant_override("separation", 4)
@@ -91,11 +137,16 @@ func _build_table() -> void:
 		b.custom_minimum_size = Vector2(124, 0)
 		zones.add_child(b)
 		_zone_buttons.append(b)
-	_table.add_child(zones)
+	play.add_child(zones)
 
 	_roll_button = GameWindow.button("Lancer les dés", _roll)
-	_roll_button.custom_minimum_size = Vector2(0, 36)
-	_table.add_child(_roll_button)
+	_roll_button.custom_minimum_size = Vector2(0, 48)
+	var spin := _png("btn_spin")
+	if spin != null:
+		_roll_button.icon = spin
+		_roll_button.expand_icon = true
+	play.add_child(_roll_button)
+	_table.add_child(felt)
 
 	_dice = GameWindow.label("Dé 1  +  Dé 2  =  Somme")
 	_dice.add_theme_font_size_override("font_size", 24)
