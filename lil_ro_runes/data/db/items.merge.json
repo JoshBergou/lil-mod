@@ -1,0 +1,130 @@
+{
+ "Rune_Shard": {
+  "num": 910010,
+  "name": "Rune Shard",
+  "type": "etc",
+  "price": 100,
+  "weight": 20,
+  "icon": "Elunium"
+ },
+ "Rune_Blade": {
+  "num": 910011,
+  "name": "Rune Blade",
+  "type": "weapon",
+  "price": 40000,
+  "weight": 900,
+  "subtype": "1hSword",
+  "locations": [
+   "Right_Hand"
+  ],
+  "atk": 170,
+  "def": 0,
+  "range": 1,
+  "slots": 0,
+  "weapon_level": 4,
+  "equip_level": 75,
+  "refineable": true,
+  "jobs": [
+   "All"
+  ],
+  "icon": "Tsurugi"
+ },
+ "Rune_Plate": {
+  "num": 910012,
+  "name": "Rune Plate",
+  "type": "armor",
+  "price": 30000,
+  "weight": 750,
+  "locations": [
+   "Armor"
+  ],
+  "atk": 0,
+  "def": 14,
+  "range": 0,
+  "slots": 0,
+  "weapon_level": 0,
+  "equip_level": 70,
+  "refineable": true,
+  "jobs": [
+   "All"
+  ],
+  "icon": "Full_Plate_Armor"
+ },
+ "Rune_Mantle": {
+  "num": 910013,
+  "name": "Rune Mantle",
+  "type": "armor",
+  "price": 20000,
+  "weight": 400,
+  "locations": [
+   "Garment"
+  ],
+  "atk": 0,
+  "def": 6,
+  "range": 0,
+  "slots": 0,
+  "weapon_level": 0,
+  "equip_level": 65,
+  "refineable": true,
+  "jobs": [
+   "All"
+  ],
+  "icon": "Manteau"
+ },
+ "Rune_Ring": {
+  "num": 910014,
+  "name": "Rune Ring",
+  "type": "armor",
+  "price": 15000,
+  "weight": 100,
+  "locations": [
+   "Both_Accessory"
+  ],
+  "atk": 0,
+  "def": 2,
+  "range": 0,
+  "slots": 0,
+  "weapon_level": 0,
+  "equip_level": 65,
+  "refineable": false,
+  "jobs": [
+   "All"
+  ],
+  "icon": "Ring"
+ },
+ "Rune_Tonic": {
+  "num": 910015,
+  "name": "Rune Tonic",
+  "type": "usable",
+  "price": 1200,
+  "weight": 100,
+  "icon": "White_Potion",
+  "use": {
+   "type": "heal",
+   "hp": [
+    500,
+    800
+   ],
+   "sp": [
+    0,
+    0
+   ]
+  },
+  "script": "itemheal rand(500,800),0;"
+ },
+ "Rune_Elixir": {
+  "num": 910016,
+  "name": "Rune Elixir",
+  "type": "usable",
+  "price": 4000,
+  "weight": 150,
+  "icon": "Awakening_Potion",
+  "use": {
+   "type": "status",
+   "sc": "SC_ASPDPOTION1",
+   "duration": 1800000,
+   "value": 0
+  },
+  "script": "sc_start SC_ASPDPOTION1,1800000,0;"
+ }
+}

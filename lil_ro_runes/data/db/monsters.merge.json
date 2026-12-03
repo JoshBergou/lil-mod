@@ -1,0 +1,234 @@
+{
+ "ZEROM": {
+  "drops": [
+   {
+    "item": "Emveretarcon",
+    "rate": 55
+   },
+   {
+    "item": "Iron",
+    "rate": 190
+   },
+   {
+    "item": "G_Strings",
+    "rate": 200
+   },
+   {
+    "item": "Ganster_Mask",
+    "rate": 3
+   },
+   {
+    "item": "Cuffs",
+    "rate": 10
+   },
+   {
+    "item": "Iron_Ore",
+    "rate": 300
+   },
+   {
+    "item": "Iron_Ore",
+    "rate": 300
+   },
+   {
+    "item": "Zerom_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 4000
+   }
+  ]
+ },
+ "STEEL_CHONCHON": {
+  "drops": [
+   {
+    "item": "Wind_Of_Verdure",
+    "rate": 90
+   },
+   {
+    "item": "Steel",
+    "rate": 30
+   },
+   {
+    "item": "Garlet",
+    "rate": 2400
+   },
+   {
+    "item": "Shell",
+    "rate": 9000
+   },
+   {
+    "item": "Solid_Shell",
+    "rate": 30
+   },
+   {
+    "item": "Iron",
+    "rate": 200
+   },
+   {
+    "item": "Iron_Ore",
+    "rate": 300
+   },
+   {
+    "item": "Steel_Chonchon_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 4000
+   }
+  ]
+ },
+ "ARCHER_SKELETON": {
+  "drops": [
+   {
+    "item": "Skel_Bone",
+    "rate": 4500
+   },
+   {
+    "item": "Oridecon_Stone",
+    "rate": 70
+   },
+   {
+    "item": "Apple_Of_Archer",
+    "rate": 3
+   },
+   {
+    "item": "Great_Bow_",
+    "rate": 35
+   },
+   {
+    "item": "Fire_Arrow",
+    "rate": 1000
+   },
+   {
+    "item": "Red_Herb",
+    "rate": 1800
+   },
+   {
+    "item": "Bow",
+    "rate": 150
+   },
+   {
+    "item": "Archer_Skeleton_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 3500
+   }
+  ]
+ },
+ "MUMMY": {
+  "drops": [
+   {
+    "item": "Rotten_Bandage",
+    "rate": 9000
+   },
+   {
+    "item": "Oridecon_Stone",
+    "rate": 100
+   },
+   {
+    "item": "Mementos",
+    "rate": 550
+   },
+   {
+    "item": "Glove",
+    "rate": 1
+   },
+   {
+    "item": "Silver_Ring",
+    "rate": 10
+   },
+   {
+    "item": "Panacea",
+    "rate": 250
+   },
+   {
+    "item": "Yellow_Herb",
+    "rate": 850
+   },
+   {
+    "item": "Mummy_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 3500
+   }
+  ]
+ },
+ "GARGOYLE": {
+  "drops": [
+   {
+    "item": "Zargon",
+    "rate": 3880
+   },
+   {
+    "item": "Petite_DiablOfs_Wing",
+    "rate": 500
+   },
+   {
+    "item": "Thimble_Of_Archer",
+    "rate": 1
+   },
+   {
+    "item": "Silence_Arrow",
+    "rate": 2000
+   },
+   {
+    "item": "Elunium_Stone",
+    "rate": 238
+   },
+   {
+    "item": "Gargoyle_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 3000
+   }
+  ]
+ },
+ "MINOROUS": {
+  "drops": [
+   {
+    "item": "Nose_Ring",
+    "rate": 5335
+   },
+   {
+    "item": "Oridecon_Stone",
+    "rate": 196
+   },
+   {
+    "item": "Two_Handed_Axe_",
+    "rate": 2
+   },
+   {
+    "item": "Hammer_Of_Blacksmith",
+    "rate": 10
+   },
+   {
+    "item": "Sweet_Potato",
+    "rate": 1500
+   },
+   {
+    "item": "Axe",
+    "rate": 200
+   },
+   {
+    "item": "Lemon",
+    "rate": 300
+   },
+   {
+    "item": "Minorous_Card",
+    "rate": 1
+   },
+   {
+    "item": "Rune_Shard",
+    "rate": 3000
+   }
+  ]
+ }
+}
