@@ -9,14 +9,15 @@ dans **TON** `quests.gd` (autoload), au début de `func talk(ui: UIRoot, npc: Np
 juste après la ligne `var name := npc.display_name` :
 
 ```gdscript
-	if key == "prontera|Croupier":
+	if name == "Croupier":
 		SlashCommands._open_casino()
 		ui.dialog.finish()
 		return
 ```
 
-(5 lignes, une seule fois. Sans elles, le Croupier existe et discute mais
-n'ouvre pas la fenêtre — aucun plantage.)
+(4 lignes, une seule fois. Le test se fait sur le nom affiché du NPC, donc il
+marche quelle que soit la clé interne. Sans elles, le Croupier existe et
+discute mais n'ouvre pas la fenêtre — aucun plantage.)
 
 Astuce de la doc officielle : préfixe les dossiers de mod pour maîtriser
 l'ordre (`0100_lil_ro_starter`, `0200_lil_ro_runes`, `0300_lil_ro_casino`) —
