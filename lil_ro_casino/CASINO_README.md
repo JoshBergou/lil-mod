@@ -23,10 +23,15 @@ En jeu : **`/casino`** ouvre la table (aussi listé dans `/h`). Cohabite avec
 
 ## Comment ça marche
 
-- `autoload/slash_commands.gd` — **remplace** le fichier du jeu (même contenu
-  + la commande `/casino` qui ouvre la fenêtre). Basé sur la version du dépôt
-  au 2026-12-03 : si le jeu évolue, comparer et ré-appliquer les 3 petits
-  ajouts (case `casino` dans le `match`, fonction `_open_casino`, ligne `/h`).
+- `slash_commands.gd` (7 exemplaires : `scripts/ui/`, `scripts/chat/`,
+  `scripts/net/`, `scripts/game/`, `scripts/`, `autoload/`, racine) — le mod
+  **remplace** le fichier du jeu au même chemin `res://` pour ajouter la
+  commande `/casino` (case dans le `match`, fonction `_open_casino`, ligne
+  `/h`). Seul l'exemplaire au chemin réel du jeu s'applique, les autres
+  restent inertes. SlashCommands étant une classe statique (`class_name`,
+  pas un autoload), c'est le chemin exact qui compte : si `/casino` répond
+  encore « commande non valide », ouvrir le projet dans Godot, repérer où se
+  trouve `slash_commands.gd` et le signaler pour resserrer le mod.
 - `autoload/casino_window.gd` — **nouveau fichier** : la fenêtre du casino
   (classe `GameWindow`, donc draggable, mémorisée, fermeture ×). Chaque jeu
   est un panneau construit dans `_build_*` avec ses handlers `_x_*`.
