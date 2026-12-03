@@ -4,8 +4,17 @@
 
 Le mod ajoute le NPC **Croupier** à Prontera 156,176 (liste complète des 45
 NPC de mod dans `data/mod_npcs.merge.json`, pour cohabiter avec les mods
-starter et runes). Pour qu'un clic sur le Croupier ouvre la table, ajouter
-dans **TON** `quests.gd` (autoload), au début de `func talk(ui: UIRoot, npc: Npc)`,
+starter et runes). Pour qu'un clic sur le Croupier ouvre la table :
+
+### Option 1 — fichier prêt (le plus simple)
+
+Copier `projet/quests.gd` du mod **par-dessus** le `autoload/quests.gd` de ton
+projet (c'est la version du jeu au 3 déc. + les 4 lignes du hook, rien d'autre).
+Si tu as modifié ton `quests.gd` après le 3 déc., utilise plutôt l'option 2.
+
+### Option 2 — 4 lignes à la main
+
+Dans `autoload/quests.gd`, fonction `func talk(ui: UIRoot, npc: Npc)`, coller
 juste après la ligne `var name := npc.display_name` :
 
 ```gdscript
@@ -15,9 +24,9 @@ juste après la ligne `var name := npc.display_name` :
 		return
 ```
 
-(4 lignes, une seule fois. Le test se fait sur le nom affiché du NPC, donc il
-marche quelle que soit la clé interne. Sans elles, le Croupier existe et
-discute mais n'ouvre pas la fenêtre — aucun plantage.)
+(Le test se fait sur le nom affiché du NPC, donc il marche quelle que soit la
+clé interne. Sans le hook, le Croupier existe et discute mais n'ouvre pas la
+fenêtre — aucun plantage.)
 
 Astuce de la doc officielle : préfixe les dossiers de mod pour maîtriser
 l'ordre (`0100_lil_ro_starter`, `0200_lil_ro_runes`, `0300_lil_ro_casino`) —
