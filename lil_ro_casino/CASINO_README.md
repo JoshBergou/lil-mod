@@ -18,8 +18,11 @@ Aucun serveur requis : l'argent est le zeny local du personnage
 ## Installer
 
 Copier `lil_ro_casino/` dans `user://mods/` (ou *Settings > Mods > Add*), redémarrer.
-En jeu : **`/casino`** ouvre la table (aussi listé dans `/h`). Cohabite avec
-`lil_ro_starter` et `lil_ro_runes`.
+En jeu : le **Croupier** à Prontera 156,176 ouvre la table (une fois le hook
+de `HOOK_INSTALL.md` collé dans le `quests.gd` du jeu), ou **`/casino`**.
+Cohabite avec `lil_ro_starter` et `lil_ro_runes` : ce mod embarque la liste
+complète des 45 NPC de mod (les 41 du jeu + Dealer + Forge + Marchand +
+Croupier) — voir « Limits » de la doc officielle sur l'écrasement des listes.
 
 ## Comment ça marche
 

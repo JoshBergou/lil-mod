@@ -1,5 +1,27 @@
 # Brancher `/casino` côté jeu (méthode pack, recommandée par la doc officielle)
 
+## Le Croupier NPC (Prontera 156,176)
+
+Le mod ajoute le NPC **Croupier** à Prontera 156,176 (liste complète des 45
+NPC de mod dans `data/mod_npcs.merge.json`, pour cohabiter avec les mods
+starter et runes). Pour qu'un clic sur le Croupier ouvre la table, ajouter
+dans **TON** `quests.gd` (autoload), au début de `func talk(ui: UIRoot, npc: Npc)`,
+juste après la ligne `var name := npc.display_name` :
+
+```gdscript
+	if key == "prontera|Croupier":
+		SlashCommands._open_casino()
+		ui.dialog.finish()
+		return
+```
+
+(5 lignes, une seule fois. Sans elles, le Croupier existe et discute mais
+n'ouvre pas la fenêtre — aucun plantage.)
+
+Astuce de la doc officielle : préfixe les dossiers de mod pour maîtriser
+l'ordre (`0100_lil_ro_starter`, `0200_lil_ro_runes`, `0300_lil_ro_casino`) —
+le dernier chargé gagne, et celui-ci embarque la liste complète des NPC.
+
 La doc « Modding Ragnarok New Dimensions » est claire : les dossiers de mod
 loose ne sont garantis que pour les tables JSON ; **les scripts doivent passer
 par un pack `.pck`** (ou être ajoutés directement au projet). Voici les deux
