@@ -1,26 +1,4 @@
 {
- "shops": {
-  "mod_LilRo_dealer": {
-   "title": "Lil Ro Dealer",
-   "items": [
-    "Lil_Ro_Tonic",
-    "Lil_Ro_Blade"
-   ]
-  },
-  "mod_Runes_market": {
-   "title": "Marchand de Runes",
-   "items": [
-    "Rune_Tonic",
-    "Rune_Elixir",
-    "Rune_Shard"
-   ],
-   "prices": {
-    "Rune_Tonic": 1200,
-    "Rune_Elixir": 4000,
-    "Rune_Shard": 250
-   }
-  }
- },
  "npcs": [
   {
    "mod": "Itemmall",
@@ -466,38 +444,6 @@
    "kind": "enchanter",
    "model": "npc_priest",
    "ro3": "Model_NPC_2MagicmasterHigh.glb"
-  },
-  {
-   "mod": "Lil_Ro_Runes",
-   "map": "prontera",
-   "x": 146,
-   "y": 232,
-   "dir": 2,
-   "name": "Forge de Runes",
-   "sprite": "99",
-   "kind": "quest"
-  },
-  {
-   "mod": "Lil_Ro_Runes",
-   "map": "prontera",
-   "x": 150,
-   "y": 226,
-   "dir": 4,
-   "name": "Marchand de Runes",
-   "sprite": "99",
-   "kind": "shop",
-   "shop": "mod_Runes_market"
-  },
-  {
-   "mod": "Lil_Ro_Starter",
-   "map": "prontera",
-   "x": 155,
-   "y": 230,
-   "dir": 4,
-   "name": "Lil Ro Dealer",
-   "sprite": "99",
-   "kind": "shop",
-   "shop": "mod_LilRo_dealer"
   },
   {
    "mod": "Casino",
