@@ -1,0 +1,79 @@
+{
+ "prontera|Forge de Runes": {
+  "map": "prontera",
+  "name": "Forge de Runes",
+  "cell": [
+   146,
+   232
+  ],
+  "kind": "refine",
+  "recipes": [
+   {
+    "gives": "Rune_Blade",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      60
+     ]
+    ],
+    "zeny": 10000
+   },
+   {
+    "gives": "Rune_Plate",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      45
+     ]
+    ],
+    "zeny": 8000
+   },
+   {
+    "gives": "Rune_Mantle",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      30
+     ]
+    ],
+    "zeny": 6000
+   },
+   {
+    "gives": "Rune_Ring",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      20
+     ]
+    ],
+    "zeny": 5000
+   },
+   {
+    "gives": "Rune_Tonic",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      2
+     ]
+    ],
+    "zeny": 200
+   },
+   {
+    "gives": "Rune_Elixir",
+    "count": 1,
+    "needs": [
+     [
+      "Rune_Shard",
+      5
+     ]
+    ],
+    "zeny": 500
+   }
+  ]
+ }
+}

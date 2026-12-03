@@ -1,0 +1,89 @@
+{
+ "Rune_Shard": {
+  "name": "Rune Shard",
+  "desc": [
+   "A fragment of an ancient rune, still humming with power.",
+   "The Forge de Runes in Prontera trades them for runic gear.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Miscellaneous",
+   "[color=#0000CC]Weight:[/color] 2"
+  ],
+  "slots": 0
+ },
+ "Rune_Blade": {
+  "name": "Rune Blade",
+  "desc": [
+   "A sword whose edge was quenched in molten runes.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Weapon (One-Handed Sword)",
+   "[color=#0000CC]Attack:[/color] 170",
+   "[color=#0000CC]Weight:[/color] 90",
+   "[color=#0000CC]Weapon Level:[/color] 4",
+   "[color=#0000CC]Required Level:[/color] 75",
+   "[color=#0000CC]Jobs:[/color] All"
+  ],
+  "slots": 0
+ },
+ "Rune_Plate": {
+  "name": "Rune Plate",
+  "desc": [
+   "Full plate engraved with a rune of the mountain.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Armor",
+   "[color=#0000CC]Defense:[/color] 14",
+   "[color=#0000CC]Weight:[/color] 75",
+   "[color=#0000CC]Required Level:[/color] 70",
+   "[color=#0000CC]Jobs:[/color] All"
+  ],
+  "slots": 0
+ },
+ "Rune_Mantle": {
+  "name": "Rune Mantle",
+  "desc": [
+   "A light cloak woven with threads of runic silver.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Garment",
+   "[color=#0000CC]Defense:[/color] 6",
+   "[color=#0000CC]Weight:[/color] 40",
+   "[color=#0000CC]Required Level:[/color] 65",
+   "[color=#0000CC]Jobs:[/color] All"
+  ],
+  "slots": 0
+ },
+ "Rune_Ring": {
+  "name": "Rune Ring",
+  "desc": [
+   "A plain band carrying one perfect rune.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Accessory",
+   "[color=#0000CC]Defense:[/color] 2",
+   "[color=#0000CC]Weight:[/color] 10",
+   "[color=#0000CC]Required Level:[/color] 65",
+   "[color=#0000CC]Jobs:[/color] All"
+  ],
+  "slots": 0
+ },
+ "Rune_Tonic": {
+  "name": "Rune Tonic",
+  "desc": [
+   "The Forge's own brew: restores a large amount of HP.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Restorative",
+   "[color=#0000CC]Heal:[/color] 500 ~ 800 HP",
+   "[color=#0000CC]Weight:[/color] 10"
+  ],
+  "slots": 0
+ },
+ "Rune_Elixir": {
+  "name": "Rune Elixir",
+  "desc": [
+   "Grants the swiftness of a runic storm for 30 minutes.",
+   "_______________________",
+   "[color=#0000CC]Type:[/color] Status Enhancement",
+   "[color=#0000CC]Effect:[/color] ASPD +30% (Awakening)",
+   "[color=#0000CC]Duration:[/color] 30 min",
+   "[color=#0000CC]Weight:[/color] 15"
+  ],
+  "slots": 0
+ }
+}
