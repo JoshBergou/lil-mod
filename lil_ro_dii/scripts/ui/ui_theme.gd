@@ -342,3 +342,10 @@ static func _copy_margins(from: StyleBox, to: StyleBox) -> void:
 	to.content_margin_right = from.content_margin_right
 	to.content_margin_top = from.content_margin_top
 	to.content_margin_bottom = from.content_margin_bottom
+## The skin list for option rows (Settings > Interface): every skin UITheme
+## provides, the game's own and the mods'.
+static func skin_choices() -> Array:
+	var out: Array = []
+	for k in SKINS:
+		out.append([k, k])
+	return out

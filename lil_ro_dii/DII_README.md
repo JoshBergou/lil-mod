@@ -1,9 +1,9 @@
 # Dynamic Item Info — port Godot (mod `lil_ro_dii`)
 
 Portage du mod web « Dynamic Item Info » vers ton Ragnarok Godot.
-**v1.1.0** — deux fenêtres du jeu sont refaites dans le look DII, et les **7 palettes de skins DII**
-sont ajoutées (v1.0.1 : corrige le conflit de nom interne qui empêchait la fenêtre d'objet de
-compiler et cassait toute l'interface) :
+**v1.2.0** — deux fenêtres du jeu sont refaites dans le look DII, et les **7 palettes de skins DII**
+sont ajoutées **dans Settings > Interface ET dans l'inventaire** (v1.0.1 : corrige le conflit de
+nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'interface) :
 
 1. **Fenêtre d'objet** (clic droit sur un objet)
    - l'icône dans un cadre de la couleur du grade (D vert, C bleu, B violet, A or)
@@ -20,17 +20,17 @@ compiler et cassait toute l'interface) :
    - une **barre de poids** colorée au-dessus de « Weight / Zeny »
    - tout le reste est intact : onglets Item/Equip/Etc, glisser-déposer, double-clic, ammunition, hotbar
 
-## Les skins DII (nouveau en v1.1.0)
+## Les skins DII (v1.1.0, étendu en v1.2.0)
 
-Ouvre l'inventaire (**Alt+E**) : le menu déroulant **à droite de la recherche** liste les 8 skins
-d'origine **plus les 7 palettes DII**, chacune en version **Jour** et **Minuit** (14 au total) :
-Prontera Royal, Payon Sakura, Geffen Arcane, Juno Emeraude, Morocc Braise, Lutie Boreal,
-Niflheim Spectral.
+Deux endroits au choix :
+
+1. **Échap > Settings > Interface > « Window skin »** : la liste affiche maintenant **tous** les
+   skins — les 8 d'origine **plus les 14 palettes DII** (7 villes × Jour/Minuit) : Prontera Royal,
+   Payon Sakura, Geffen Arcane, Juno Emeraude, Morocc Braise, Lutie Boreal, Niflheim Spectral.
+2. **Inventaire (Alt+E)** : le menu déroulant à droite de la recherche liste les mêmes 22 skins.
 
 - Le changement est **immédiat** sur toutes les fenêtres ouvertes, et **sauvegardé automatiquement**
   (comme un réglage du jeu).
-- La liste de **Settings > Interface** ne montre que les 8 skins d'origine : c'est normal,
-  le sélecteur des palettes DII est dans l'inventaire.
 - Pour revenir en arrière : choisis ton skin habituel (par ex. Celestial) dans le même menu.
 
 ## Installation (2 étapes)
@@ -40,7 +40,7 @@ Niflheim Spectral.
 2. Redémarre le jeu. C'est tout — **aucun fichier du projet à modifier**, tout passe par le mod.
 
 Vérification : `%APPDATA%\Godot\app_userdata\RO Remake (working title)\patch_log.txt`
-doit lister « Dynamic Item Info » avec 6 fichiers remplacés.
+doit lister « Dynamic Item Info » avec 8 fichiers remplacés.
 Puis en jeu : Alt+E (barre de poids + boutons Sort/List), clic droit sur une arme (grand ATK, pastilles).
 
 ## Désinstallation (sécurité)
@@ -54,9 +54,12 @@ Le mod ne touche à **rien** dans ton projet Godot (contrairement à l'ancienne 
 |---|---|
 | `scripts/ui/item_info_window.gd` | la fenêtre d'objet, look DII |
 | `scripts/ui/inventory_window.gd` | l'inventaire avec sa barre d'outils et le sélecteur de skin |
+| `scripts/ui/settings_window.gd` | Settings > Interface : la liste « Window skin » liste tous les skins |
 | `scripts/ui/ui_theme.gd` | le thème, avec les 14 palettes DII en plus des 8 d'origine |
 
 Les fichiers `.uid` qui les accompagnent sont les identifiants Godot d'origine, inchangés.
+Dans `settings_window.gd`, une seule ligne change par rapport au jeu : la liste de skins est
+lue depuis le thème (donc automatiquement à jour si un mod ajoute des palettes).
 
 ## Ce qui n'est pas dans cette version
 
