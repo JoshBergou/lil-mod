@@ -1120,7 +1120,11 @@ func talk(ui: UIRoot, npc: Npc) -> void:
 	var key := String(npc.params.get("npc_key", ""))
 	var name := npc.display_name
 	if name == "Croupier":
-		SlashCommands._open_casino()
+		var c: Script = load("res://autoload/casino_window.gd")
+		if c != null and c.can_instantiate():
+			var w: Control = c.new()
+			ui.add_child(w)
+			w.call("open")
 		ui.dialog.finish()
 		return
 	if Cheffenia.handles(key):               # the Cheffenia MVP Dungeon's Gatekeeper (scripts/cheffenia/)

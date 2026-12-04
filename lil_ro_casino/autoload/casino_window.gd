@@ -52,10 +52,15 @@ func _init() -> void:
 	_build_bj()
 	_build_poker()
 	_build_hippo()
+	for k in _panels:
+		body.add_child(_panels[k])
 	_open_game("hub")
 
 
 func _ready() -> void:
+	for n in get_parent().get_children():
+		if n != self and n.get_script() == get_script():
+			n.queue_free()
 	PlayerData.changed.connect(_refresh_balance)
 	_refresh_balance()
 
@@ -355,6 +360,7 @@ func _build_slots() -> void:
 	_result_autowrap(pay)
 	p.add_child(pay)
 	_back_button(p)
+	_s_refresh_jack()
 	_panels["slots"] = p
 
 
@@ -469,7 +475,7 @@ const ROUL_CHIPS: Array[int] = [1000, 5000, 10000, 50000, 100000, 500000]
 var _r_chip := 1000
 var _r_chip_buttons: Array[Button] = []
 var _r_bets := {}
-var _r_stack: Array[String] = []
+var _r_stack: Array = []
 var _r_cells := {}
 var _r_total: Label
 var _r_result: Label
@@ -559,15 +565,16 @@ func _r_add(key: String) -> void:
 		_r_result.text = "Maximum 12 positions différentes par tour."
 		return
 	_r_bets[key] = int(_r_bets.get(key, 0)) + _r_chip
-	_r_stack.append(key)
+	_r_stack.append([key, _r_chip])
 	_r_show_bets()
 
 
 func _r_undo() -> void:
 	if _r_stack.is_empty():
 		return
-	var key: String = _r_stack.pop_back()
-	_r_bets[key] = int(_r_bets[key]) - _r_chip
+	var last: Array = _r_stack.pop_back()
+	var key: String = last[0]
+	_r_bets[key] = int(_r_bets[key]) - int(last[1])
 	if int(_r_bets[key]) <= 0:
 		_r_bets.erase(key)
 	_r_show_bets()
@@ -1312,10 +1319,10 @@ func _h_race() -> void:
 	var podium: Array[String] = []
 	for i in 3:
 		podium.append(HORSES[order[i]][0])
-	_h_result.text = "Arrivée : %s.  %s" % [" - ".join(podium), ("Ticket gagnant : +%d z" % gains) if gains > 0 else ("Ticket perdant : -%d z" % total)]
 	for b in _h_bars:
 		b.visible = false
 	_h_busy = false
 	_h_add.disabled = false
 	_h_go.disabled = false
 	_h_new_race()
+	_h_result.text = "Arrivée : %s.  %s" % [" - ".join(podium), ("Ticket gagnant : +%d z" % gains) if gains > 0 else ("Ticket perdant : -%d z" % total)]
