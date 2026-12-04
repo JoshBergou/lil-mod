@@ -118,6 +118,12 @@ static func load_skin() -> void:
 	# Light skins: derive the slot background from the panel itself (a touch darker) instead of
 	# using a fixed blueish tint. Keeps Aurora's lavender-on-lavender look clean.
 	SLOT_BG = Color((sk.panel as Color).lightened(0.04), 0.92) if DARK else Color((sk.panel as Color).darkened(0.025), 0.9)
+	var sig := "%s|%s|%s|%s|%d|%s" % [PANEL_BG, PANEL_BORDER, TITLE_BG, GOLD, RADIUS, DARK]
+	if sig != _chrome_sig:
+		_chrome_sig = sig
+		if _panel_box != null:
+			_build_chrome()
+
 	SLOT_BORDER = PANEL_BORDER.darkened(0.12) if DARK else Color(0.62, 0.7, 0.85)
 
 static func _shift(c: Color, amount: float) -> Color:
@@ -349,3 +355,80 @@ static func skin_choices() -> Array:
 	for k in SKINS:
 		out.append([k, k])
 	return out
+
+# --- The window chrome: gradient panel and title bar, drawn once per skin as nine-patch
+# textures (the web mod's look: a lit header and a softly shaded frame, not a flat fill).
+static var _panel_box: StyleBoxTexture = null
+static var _bar_box: StyleBoxTexture = null
+static var _chrome_sig := ""
+
+static func window_panel() -> StyleBox:
+	if _panel_box == null:
+		_build_chrome()
+	return _panel_box
+
+static func title_bar() -> StyleBox:
+	if _bar_box == null:
+		_build_chrome()
+	return _bar_box
+
+static func _build_chrome() -> void:
+	if _panel_box == null:
+		_panel_box = StyleBoxTexture.new()
+	if _bar_box == null:
+		_bar_box = StyleBoxTexture.new()
+	var pad := 14
+	var glow := Color(0, 0, 0, 0.36) if DARK else Color(0, 0, 0, 0.18)
+	_panel_box.texture = _chrome_image(96, 96, pad, RADIUS, PANEL_BG.lightened(0.025), PANEL_BG.darkened(0.035),
+		PANEL_BORDER, glow, false)
+	_panel_box.texture_margin_left = pad + RADIUS + 1
+	_panel_box.texture_margin_right = pad + RADIUS + 1
+	_panel_box.texture_margin_top = pad + RADIUS + 1
+	_panel_box.texture_margin_bottom = pad + RADIUS + 1
+	_panel_box.content_margin_left = pad + 10
+	_panel_box.content_margin_right = pad + 10
+	_panel_box.content_margin_top = pad + 8
+	_panel_box.content_margin_bottom = pad + 10
+	var r := maxi(3, RADIUS - 3)
+	_bar_box.texture = _chrome_image(64, 64, 0, r, TITLE_BG.lightened(0.05), TITLE_BG.darkened(0.12),
+		Color(1, 1, 1, 0.07), Color(0, 0, 0, 0), true)
+	_bar_box.texture_margin_left = r + 1
+	_bar_box.texture_margin_right = r + 1
+	_bar_box.texture_margin_top = r + 1
+	_bar_box.texture_margin_bottom = r + 1
+	_bar_box.content_margin_left = 10
+	_bar_box.content_margin_right = 4
+	_bar_box.content_margin_top = 3
+	_bar_box.content_margin_bottom = 4
+
+## A rounded-rect frame with a vertical gradient fill, a 1px border and (outside `pad`)
+## a soft drop shadow, anti-aliased. Nine-patch margins keep the corners at any size.
+static func _chrome_image(w: int, h: int, pad: int, radius: int, top: Color, bottom: Color, border: Color, shadow: Color, gold_line: bool) -> ImageTexture:
+	var img := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	var half := Vector2(w / 2.0 - pad, h / 2.0 - pad)
+	var inner := half - Vector2(radius, radius)
+	var glow := 10
+	var gold := Color(GOLD, 0.45)
+	for y in h:
+		var t := clampf((y - pad) / float(maxi(1, h - 2 * pad)), 0.0, 1.0)
+		var row := top.lerp(bottom, t)
+		for x in w:
+			var q := (Vector2(x + 0.5, y + 0.5) - Vector2(w / 2.0, h / 2.0)).abs() - inner
+			var d := 0.0
+			if q.x > 0.0 or q.y > 0.0:
+				d = Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length() + minf(maxf(q.x, q.y), 0.0) - radius
+			else:
+				d = maxf(q.x, q.y) - radius
+			var c := Color(0, 0, 0, 0)
+			if d < 0.0:
+				c = row
+				if d >= -1.0:
+					c = border
+				elif gold_line and y >= h - pad - 2:
+					c = row.lerp(gold, 0.8)
+			elif shadow.a > 0.0 and d < glow:
+				c = Color(shadow.r, shadow.g, shadow.b, shadow.a * pow(1.0 - d / glow, 1.6))
+			var a := clampf(0.5 - d, 0.0, 1.0) if d < 0.0 else 1.0
+			if c.a > 0.0:
+				img.set_pixel(x, y, Color(c.r, c.g, c.b, c.a * a))
+	return ImageTexture.create_from_image(img)

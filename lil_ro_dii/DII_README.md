@@ -1,9 +1,10 @@
 # Dynamic Item Info — port Godot (mod `lil_ro_dii`)
 
 Portage du mod web « Dynamic Item Info » vers ton Ragnarok Godot.
-**v1.2.0** — deux fenêtres du jeu sont refaites dans le look DII, et les **7 palettes de skins DII**
-sont ajoutées **dans Settings > Interface ET dans l'inventaire** (v1.0.1 : corrige le conflit de
-nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'interface) :
+**v1.3.0** — le look DII complet : fenêtre d'objet enrichie, inventaire amélioré, les **7 palettes
+de skins DII** (Jour/Minuit) dans Settings et l'inventaire, et les **cadres de fenêtres en
+dégradé** — panneau ombré et barre de titre éclairée à la place du cadre plat d'origine
+(v1.0.1 : corrige le conflit de nom interne qui empêchait la fenêtre d'objet de compiler).
 
 1. **Fenêtre d'objet** (clic droit sur un objet)
    - l'icône dans un cadre de la couleur du grade (D vert, C bleu, B violet, A or)
@@ -19,6 +20,16 @@ nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'in
    - une **vue liste** compacte (icône + nom + quantité) en plus de la grille
    - une **barre de poids** colorée au-dessus de « Weight / Zeny »
    - tout le reste est intact : onglets Item/Equip/Etc, glisser-déposer, double-clic, ammunition, hotbar
+
+## Les cadres « DII » (nouveau en v1.3.0)
+
+Toutes les fenêtres du jeu (celles d'origine comme celles du mod) adoptent un habillage inspiré du
+mod web au lieu du cadre plat :
+
+- **Barre de titre en dégradé** (éclairée en haut, foncée en bas) avec son liseré doré
+- **Panneau en dégradé discret** avec un **reflet** sur le bord et une **ombre douce** autour
+- Les couleurs suivent **le skin choisi** (d'origine ou DII), le curseur de teinte (Accent) et
+  l'opacité — tout change instantanément
 
 ## Les skins DII (v1.1.0, étendu en v1.2.0)
 
@@ -40,7 +51,7 @@ Deux endroits au choix :
 2. Redémarre le jeu. C'est tout — **aucun fichier du projet à modifier**, tout passe par le mod.
 
 Vérification : `%APPDATA%\Godot\app_userdata\RO Remake (working title)\patch_log.txt`
-doit lister « Dynamic Item Info » avec 8 fichiers remplacés.
+doit lister « Dynamic Item Info » avec 10 fichiers remplacés.
 Puis en jeu : Alt+E (barre de poids + boutons Sort/List), clic droit sur une arme (grand ATK, pastilles).
 
 ## Désinstallation (sécurité)
@@ -55,7 +66,8 @@ Le mod ne touche à **rien** dans ton projet Godot (contrairement à l'ancienne 
 | `scripts/ui/item_info_window.gd` | la fenêtre d'objet, look DII |
 | `scripts/ui/inventory_window.gd` | l'inventaire avec sa barre d'outils et le sélecteur de skin |
 | `scripts/ui/settings_window.gd` | Settings > Interface : la liste « Window skin » liste tous les skins |
-| `scripts/ui/ui_theme.gd` | le thème, avec les 14 palettes DII en plus des 8 d'origine |
+| `scripts/ui/ui_theme.gd` | le thème : 14 palettes DII + le chrome dégradé des fenêtres |
+| `scripts/ui/game_window.gd` | la base de toutes les fenêtres : applique le chrome dégradé (2 lignes changent) |
 
 Les fichiers `.uid` qui les accompagnent sont les identifiants Godot d'origine, inchangés.
 Dans `settings_window.gd`, une seule ligne change par rapport au jeu : la liste de skins est
