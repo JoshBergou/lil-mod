@@ -1,7 +1,8 @@
 # Dynamic Item Info — port Godot (mod `lil_ro_dii`)
 
 Portage du mod web « Dynamic Item Info » vers ton Ragnarok Godot.
-**v1.0.0** — deux fenêtres du jeu sont refaites dans le look DII :
+**v1.0.1** — deux fenêtres du jeu sont refaites dans le look DII (v1.0.1 : corrige le conflit de
+nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'interface) :
 
 1. **Fenêtre d'objet** (clic droit sur un objet)
    - l'icône dans un cadre de la couleur du grade (D vert, C bleu, B violet, A or)
