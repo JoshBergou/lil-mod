@@ -14,7 +14,7 @@ const GRADE_RIMS := {
 
 var _icon: TextureRect
 var _rim: StyleBoxFlat
-var _title: Label
+var _dii_title: Label
 var _hero_num: Label
 var _hero_unit: Label
 var _chips: HFlowContainer
@@ -46,10 +46,10 @@ func _init() -> void:
 	head.add_theme_constant_override("separation", 2)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(head)
-	_title = Label.new()
-	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title.add_theme_font_size_override("font_size", 13)
-	head.add_child(_title)
+	_dii_title = Label.new()
+	_dii_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dii_title.add_theme_font_size_override("font_size", 13)
+	head.add_child(_dii_title)
 	_hero_num = Label.new()
 	_hero_num.add_theme_font_size_override("font_size", 22)
 	_hero_num.visible = false
@@ -141,7 +141,7 @@ func show_item(id: String, refine := 0, e := {}) -> void:
 	_shown_id = id
 	var d := GameDB.item(id)
 	set_title(PlayerData.full_name(e))
-	_title.text = PlayerData.full_name(e)
+	_dii_title.text = PlayerData.full_name(e)
 	_icon.texture = GameDB.icon(id)
 	_icon.tooltip_text = "Right-click: card illustration" if GameDB.card_illust(id) != null else ""
 	_show_grade(e)
@@ -318,7 +318,7 @@ func show_skill(id: String) -> void:
 	var lv := PlayerData.skill_level(id)
 	var mx := int(sk.get("max", 1))
 	set_title("%s  (Lv %d / %d)" % [sk.get("name", id), lv, mx])
-	_title.text = String(sk.get("name", id))
+	_dii_title.text = String(sk.get("name", id))
 	_hero_num.visible = false
 	_hero_unit.visible = false
 	for c in _chips.get_children():
