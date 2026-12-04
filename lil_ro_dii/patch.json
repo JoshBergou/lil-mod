@@ -1,5 +1,5 @@
 {
  "name": "Dynamic Item Info",
- "version": "1.0.1",
- "description": "Le look Dynamic Item Info : fenetre d'objet enrichie (statistique en grand, pastilles refine/grade, liseré de grade sur l'icône) et inventaire amélioré (recherche, tri, vue liste, barre de poids)."
+ "version": "1.1.0",
+ "description": "Le look Dynamic Item Info : fenetre d'objet enrichie (statistique en grand, pastilles refine/grade, liseré de grade sur l'icône), inventaire amélioré (recherche, tri, vue liste, barre de poids) et les 7 palettes de skins DII (Jour/Minuit) via le menu déroulant dans l'inventaire."
 }

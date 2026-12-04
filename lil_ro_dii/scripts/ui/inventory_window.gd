@@ -1,7 +1,8 @@
 class_name InventoryWindow
 extends GameWindow
 ## Alt+E inventory: icon grid with Item / Equip / Etc tabs, plus the Dynamic Item
-## Info toolbar: a name search, sorting, a compact list view and a weight bar.
+## Info toolbar: a name search, a window-skin selector (the 7 DII town palettes),
+## sorting, a compact list view and a weight bar.
 ## Drag items to storage, the hotbar, the equipment window or onto the ground to drop them.
 ## Double-click to use or equip; right-click for details.
 
@@ -16,6 +17,7 @@ var _weight: ProgressBar
 var _tab := "usable"
 var _tab_buttons := {}
 var _search: LineEdit
+var _skin_btn: OptionButton
 var _sort_btn: Button
 var _view_btn: Button
 var _sort := "game"
@@ -38,11 +40,27 @@ func _init() -> void:
 	_view_btn = GameWindow.button("List", _toggle_view)
 	tabs.add_child(_view_btn)
 	body.add_child(tabs)
+	var search_row := HBoxContainer.new()
+	search_row.add_theme_constant_override("separation", 6)
 	_search = LineEdit.new()
 	_search.placeholder_text = "Search..."
 	_search.clear_button_enabled = true
 	_search.text_changed.connect(func(_t: String): _refresh())
-	body.add_child(_search)
+	_search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	search_row.add_child(_search)
+	_skin_btn = OptionButton.new()
+	_skin_btn.tooltip_text = "Window skin"
+	_skin_btn.custom_minimum_size = Vector2(170, 0)
+	for sk in UITheme.SKINS:
+		_skin_btn.add_item(String(sk))
+	var skin_names: Array = UITheme.SKINS.keys()
+	var cur: String = String(Settings.get_value("ui_skin"))
+	if not UITheme.SKINS.has(cur):
+		cur = UITheme.DEFAULT_SKIN
+	_skin_btn.select(skin_names.find(cur))
+	_skin_btn.item_selected.connect(_on_skin_selected)
+	search_row.add_child(_skin_btn)
+	body.add_child(search_row)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(400, 280)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -77,6 +95,13 @@ func _init() -> void:
 func _ready() -> void:
 	PlayerData.inventory_changed.connect(_refresh)
 	PlayerData.changed.connect(func(): if visible: _update_footer())
+
+
+func _on_skin_selected(idx: int) -> void:
+	var skin_names: Array = UITheme.SKINS.keys()
+	if idx < 0 or idx >= skin_names.size():
+		return
+	Settings.set_value("ui_skin", String(skin_names[idx]))
 
 
 func open() -> void:

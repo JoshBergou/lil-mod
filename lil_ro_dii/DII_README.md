@@ -1,8 +1,9 @@
 # Dynamic Item Info — port Godot (mod `lil_ro_dii`)
 
 Portage du mod web « Dynamic Item Info » vers ton Ragnarok Godot.
-**v1.0.1** — deux fenêtres du jeu sont refaites dans le look DII (v1.0.1 : corrige le conflit de
-nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'interface) :
+**v1.1.0** — deux fenêtres du jeu sont refaites dans le look DII, et les **7 palettes de skins DII**
+sont ajoutées (v1.0.1 : corrige le conflit de nom interne qui empêchait la fenêtre d'objet de
+compiler et cassait toute l'interface) :
 
 1. **Fenêtre d'objet** (clic droit sur un objet)
    - l'icône dans un cadre de la couleur du grade (D vert, C bleu, B violet, A or)
@@ -13,19 +14,33 @@ nom interne qui empêchait la fenêtre d'objet de compiler et cassait toute l'in
 
 2. **Inventaire** (Alt+E)
    - une **recherche** par nom
+   - un **sélecteur de skin** (menu déroulant « Window skin » à droite de la recherche)
    - un **tri** : ordre du jeu → par type → par nom (le bouton fait défiler)
    - une **vue liste** compacte (icône + nom + quantité) en plus de la grille
    - une **barre de poids** colorée au-dessus de « Weight / Zeny »
    - tout le reste est intact : onglets Item/Equip/Etc, glisser-déposer, double-clic, ammunition, hotbar
 
+## Les skins DII (nouveau en v1.1.0)
+
+Ouvre l'inventaire (**Alt+E**) : le menu déroulant **à droite de la recherche** liste les 8 skins
+d'origine **plus les 7 palettes DII**, chacune en version **Jour** et **Minuit** (14 au total) :
+Prontera Royal, Payon Sakura, Geffen Arcane, Juno Emeraude, Morocc Braise, Lutie Boreal,
+Niflheim Spectral.
+
+- Le changement est **immédiat** sur toutes les fenêtres ouvertes, et **sauvegardé automatiquement**
+  (comme un réglage du jeu).
+- La liste de **Settings > Interface** ne montre que les 8 skins d'origine : c'est normal,
+  le sélecteur des palettes DII est dans l'inventaire.
+- Pour revenir en arrière : choisis ton skin habituel (par ex. Celestial) dans le même menu.
+
 ## Installation (2 étapes)
 
-1. Copie le dossier `lil_ro_dii/` dans le dossier mods du jeu :
+1. **Remplace l'ancien dossier** `lil_ro_dii/` dans le dossier mods du jeu (ou supprime-le d'abord) :
    `%APPDATA%\Godot\app_userdata\RO Remake (working title)\mods\`
 2. Redémarre le jeu. C'est tout — **aucun fichier du projet à modifier**, tout passe par le mod.
 
 Vérification : `%APPDATA%\Godot\app_userdata\RO Remake (working title)\patch_log.txt`
-doit lister « Dynamic Item Info » avec 4 fichiers remplacés.
+doit lister « Dynamic Item Info » avec 6 fichiers remplacés.
 Puis en jeu : Alt+E (barre de poids + boutons Sort/List), clic droit sur une arme (grand ATK, pastilles).
 
 ## Désinstallation (sécurité)
@@ -38,15 +53,13 @@ Le mod ne touche à **rien** dans ton projet Godot (contrairement à l'ancienne 
 | Fichier dans le mod | Rôle |
 |---|---|
 | `scripts/ui/item_info_window.gd` | la fenêtre d'objet, look DII |
-| `scripts/ui/inventory_window.gd` | l'inventaire avec sa barre d'outils |
+| `scripts/ui/inventory_window.gd` | l'inventaire avec sa barre d'outils et le sélecteur de skin |
+| `scripts/ui/ui_theme.gd` | le thème, avec les 14 palettes DII en plus des 8 d'origine |
 
-Les deux fichiers `.uid` qui les accompagnent sont les identifiants Godot d'origine, inchangés.
+Les fichiers `.uid` qui les accompagnent sont les identifiants Godot d'origine, inchangés.
 
 ## Ce qui n'est pas dans cette version
 
-- **Les 7 palettes de skins** de `skins.js` (Prontera Royal, Payon Sakura, Geffen Arcane…) : le jeu a déjà
-  8 skins dans Settings > Interface. Les ajouter demanderait de remplacer aussi `ui_theme.gd` et
-  `settings_window.gd` — prévu pour la v2 si celle-ci te plaît.
 - **`jobs.json`, `refine.json`** (données du mod web) : ton jeu a déjà ses propres tables de refine et
   son système de jobs — rien à porter.
 - **Les scripts serveur `.txt`** (rAthena) : ton jeu Godot n'a pas de serveur rAthena, ils ne servent pas ici.
